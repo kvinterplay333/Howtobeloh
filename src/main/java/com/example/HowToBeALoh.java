@@ -38,8 +38,8 @@ public class HowToBeALoh implements ClientModInitializer {
             boolean create = parts[0].equalsIgnoreCase(".create");
             boolean clean = parts[0].equalsIgnoreCase(".clean");
             if (!create && !clean) return true;
-            if (!Boolean.getBoolean("htbal.testProfile") || !Minecraft.getInstance().hasSingleplayerServer()) {
-                tell("Use an isolated test profile with -Dhtbal.testProfile=true in singleplayer.");
+            if (!Minecraft.getInstance().hasSingleplayerServer()) {
+                tell("Test commands are available in singleplayer only.");
                 return false;
             }
             if (clean && (parts.length != 2 || !parts[1].equalsIgnoreCase("mods"))) {
